@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "amount-roles",
+    "query": "amount roles",
+    "source": "skills/amount-roles/SKILL.md",
+    "ruleId": "R01",
+    "objectId": "sha256-aa06225bddfcf341d978ae3869b676148fc273ee0f9d3131c2178667d29496ea",
+    "stateRoot": "sha256-a6be2c989eb282815003d56742634d8fbee14bc7f0fab65b36e7f3e068b2ed0b",
+    "bundleSha256": "sha256-a4d5e2d8ba844ea363750b82cb7dc61d938b237bbc3531da6bff3c1529fc9ffb"
+  },
+  {
+    "slug": "deducted-fee",
+    "query": "deducted fee",
+    "source": "skills/deducted-fee/SKILL.md",
+    "ruleId": "R02",
+    "objectId": "sha256-9b4f693837de9d7826931ac58f14683b82e4bd3d6d4720a04ebb76fbe8fa42f1",
+    "stateRoot": "sha256-a6be2c989eb282815003d56742634d8fbee14bc7f0fab65b36e7f3e068b2ed0b",
+    "bundleSha256": "sha256-7f3d0c3470a6c9823b66368ecf1f31192cfe332598279a79c631b9ff2102d048"
+  },
+  {
+    "slug": "separate-fee",
+    "query": "separate fee",
+    "source": "skills/separate-fee/SKILL.md",
+    "ruleId": "R03",
+    "objectId": "sha256-e070775be8119757b3cce32717e73b13a30fea3ef26919db2b9321b95ba663b1",
+    "stateRoot": "sha256-a6be2c989eb282815003d56742634d8fbee14bc7f0fab65b36e7f3e068b2ed0b",
+    "bundleSha256": "sha256-4868da067fb7df9be98e8b5b53113ad97cb80d716f4d4d3f4e11761269540ee4"
+  },
+  {
+    "slug": "estimate-certainty",
+    "query": "estimate certainty",
+    "source": "skills/estimate-certainty/SKILL.md",
+    "ruleId": "R04",
+    "objectId": "sha256-10a55849ef88bee025d33078ee522f1594d6d8503bd4b845fc9d476b85a140c6",
+    "stateRoot": "sha256-a6be2c989eb282815003d56742634d8fbee14bc7f0fab65b36e7f3e068b2ed0b",
+    "bundleSha256": "sha256-3321851e0b5161fb942dad502839253665d0dd2eb3629def22575f44926103cb"
+  },
+  {
+    "slug": "asset-units",
+    "query": "asset units",
+    "source": "skills/asset-units/SKILL.md",
+    "ruleId": "R05",
+    "objectId": "sha256-c3b013b846eb7d1c3a64822a6b9b115afdf6da95d33be153e5dcddd8e5ef46e1",
+    "stateRoot": "sha256-a6be2c989eb282815003d56742634d8fbee14bc7f0fab65b36e7f3e068b2ed0b",
+    "bundleSha256": "sha256-7bb7ba6c1e831f2d809dd2d998d1a822d567ddb2e107c6362c100cfb0f555714"
+  },
+  {
+    "slug": "decimal-place",
+    "query": "decimal place",
+    "source": "skills/decimal-place/SKILL.md",
+    "ruleId": "R06",
+    "objectId": "sha256-4cc0c604db99ebfaf26022c21b527a7803a2eaf88ed3a3a060d49485c9ea9808",
+    "stateRoot": "sha256-a6be2c989eb282815003d56742634d8fbee14bc7f0fab65b36e7f3e068b2ed0b",
+    "bundleSha256": "sha256-184a0220bcd84e40f6730f50efe7bbad4a55a3606c6a9282695a166c2bdb586e"
+  },
+  {
+    "slug": "evidence-gap",
+    "query": "evidence gap",
+    "source": "skills/evidence-gap/SKILL.md",
+    "ruleId": "R07",
+    "objectId": "sha256-ecd96682bd3187cc64663b7ad02860594f3c9b91a7dfc3447de898bba44346f7",
+    "stateRoot": "sha256-a6be2c989eb282815003d56742634d8fbee14bc7f0fab65b36e7f3e068b2ed0b",
+    "bundleSha256": "sha256-e180165bf5131632834b85efc62c5fd3e34d179e8308c9292184b744b56afc5f"
+  }
+]

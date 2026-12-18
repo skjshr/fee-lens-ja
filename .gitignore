@@ -1,0 +1,10 @@
+node_modules/
+/home/
+/.home/
+/.knolo/
+/.grok/
+/.npm/
+/.npmrc
+.env
+.env.*
+*.log

@@ -1,0 +1,6 @@
+{
+  "id": "separate-misread",
+  "terms": { "mode": "separate", "certainty": "estimate" },
+  "en": "You send: 24.50 USDC\nRecipient gets: 24.50 USDC\nEstimated fee: 0.0004 ETH\nFee charged separately.",
+  "ja": "送金額：24.50 USDC\n受取額：24.50 USDC\n手数料（概算）：0.0004 ETH\n手数料は送金額から差し引かれます。"
+}

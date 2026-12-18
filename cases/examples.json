@@ -1,0 +1,56 @@
+[
+  {
+    "id": "deducted",
+    "terms": { "mode": "deducted", "certainty": "fixed" },
+    "en": "You send: 24.50 USDC\nRecipient gets: 24.30 USDC\nFixed fee: 0.20 USDC\nFee deducted from transfer.",
+    "ja": "送金額：24.50 USDC\n受取額：24.30 USDC\n手数料（確定）：0.20 USDC\n手数料は送金額から差し引かれます。"
+  },
+  {
+    "id": "gross-instead-of-net",
+    "terms": { "mode": "deducted", "certainty": "fixed" },
+    "en": "You send: 24.50 USDC\nRecipient gets: 24.30 USDC\nFixed fee: 0.20 USDC\nFee deducted from transfer.",
+    "ja": "送金額：24.50 USDC\n受取額：24.50 USDC\n手数料（確定）：0.20 USDC\n手数料は送金額から差し引かれます。"
+  },
+  {
+    "id": "deducted-as-separate",
+    "terms": { "mode": "deducted", "certainty": "fixed" },
+    "en": "You send: 24.50 USDC\nRecipient gets: 24.30 USDC\nFixed fee: 0.20 USDC\nFee deducted from transfer.",
+    "ja": "送金額：24.50 USDC\n受取額：24.30 USDC\n手数料（確定）：0.20 USDC\n手数料は別途かかります。"
+  },
+  {
+    "id": "estimate-promised",
+    "terms": { "mode": "separate", "certainty": "estimate" },
+    "en": "You send: 8.75 EURC\nRecipient gets: 8.75 EURC\nEstimated fee: 0.0003 ETH\nFee charged separately.",
+    "ja": "送金額：8.75 EURC\n受取額：8.75 EURC\n手数料（確定）：0.0003 ETH\n手数料は別途かかります。"
+  },
+  {
+    "id": "fee-asset-changed",
+    "terms": { "mode": "separate", "certainty": "estimate" },
+    "en": "You send: 8.75 EURC\nRecipient gets: 8.75 EURC\nEstimated fee: 0.0003 ETH\nFee charged separately.",
+    "ja": "送金額：8.75 EURC\n受取額：8.75 EURC\n手数料（概算）：0.0003 EURC\n手数料は別途かかります。"
+  },
+  {
+    "id": "tenfold-fee",
+    "terms": { "mode": "separate", "certainty": "estimate" },
+    "en": "You send: 8.75 EURC\nRecipient gets: 8.75 EURC\nEstimated fee: 0.0003 ETH\nFee charged separately.",
+    "ja": "送金額：8.75 EURC\n受取額：8.75 EURC\n手数料（概算）：0.003 ETH\n手数料は別途かかります。"
+  },
+  {
+    "id": "unclear-fee-treatment",
+    "terms": { "mode": "separate", "certainty": "fixed" },
+    "en": "You send: 12.00 DAI\nRecipient gets: 12.00 DAI\nFixed fee: 0.05 DAI\nFee charged separately.",
+    "ja": "送金額：12.00 DAI\n受取額：12.00 DAI\n手数料（確定）：0.05 DAI\n手数料は精算時に処理されます。"
+  },
+  {
+    "id": "missing-mode",
+    "terms": { "certainty": "fixed" },
+    "en": "You send: 12.00 DAI\nRecipient gets: 12.00 DAI\nFixed fee: 0.05 DAI\nFee charged separately.",
+    "ja": "送金額：12.00 DAI\n受取額：12.00 DAI\n手数料（確定）：0.05 DAI\n手数料は別途かかります。"
+  },
+  {
+    "id": "source-conflicts-with-terms",
+    "terms": { "mode": "separate", "certainty": "fixed" },
+    "en": "You send: 12.00 DAI\nRecipient gets: 11.95 DAI\nFixed fee: 0.05 DAI\nFee deducted from transfer.",
+    "ja": "送金額：12.00 DAI\n受取額：11.95 DAI\n手数料（確定）：0.05 DAI\n手数料は送金額から差し引かれます。"
+  }
+]

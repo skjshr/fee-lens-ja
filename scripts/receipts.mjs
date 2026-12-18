@@ -130,6 +130,13 @@ async function queryRules(pin) {
     }
 }
 
+function checkRuleMatch(receipt, record) {
+    assert.deepEqual(
+        {query: receipt.query, objectId: receipt.returned[0].objectId},
+        {query: record.query, objectId: record.objectId}
+    );
+}
+
 function checkReceipt(dir, record, pin, create) {
     const prefix = join(dir, record.slug);
     const bundle = prefix + '.receipt.json';
@@ -138,9 +145,8 @@ function checkReceipt(dir, record, pin, create) {
     assert.deepEqual(data.redacted, {caller: true});
     assert.equal(data.principal, 'box:reader');
     assert.equal(data.type, 'openclaw-knolo-query-v1');
-    assert.equal(data.receipt.query, record.query);
+    checkRuleMatch(data.receipt, record);
     assert.equal(data.receipt.match, 'all');
-    assert.equal(data.receipt.returned[0].objectId, record.objectId);
     assert.equal(data.receipt.authorization.allowedHits[0].objectId, record.objectId);
     assert.equal(data.receipt.queryResult.hits[0].objectId, record.objectId);
     assert.deepEqual(data.receipt.queryResult.plan.textQuery.terms.map(t => t.text), record.query.split(' '));
@@ -176,7 +182,19 @@ async function verify() {
         console.log(record.ruleId, record.query, 'OK');
     }
     write(join(proof, 'index.json'), fresh);
-    if (!output) assert.deepEqual(json(join(root, 'proof', 'index.json')), published);
+    if (!output) {
+        assert.deepEqual(json(join(root, 'proof', 'index.json')), published);
+        // Both saved receipts passed CLI verification. Now try citing R02 for R03.
+        const deducted = published.find(r => r.ruleId === 'R02');
+        const separate = published.find(r => r.ruleId === 'R03');
+        const {receipt} = json(join(root, 'proof', deducted.slug + '.receipt.json'));
+        assert.throws(() => checkRuleMatch(receipt, separate), {
+            code: 'ERR_ASSERTION',
+            actual: {query: 'deducted fee', objectId: deducted.objectId},
+            expected: {query: 'separate fee', objectId: separate.objectId}
+        });
+        console.log('Fee Lens rejected a valid R02 receipt for R03 (query and object ID mismatch).');
+    }
 
     const damaged = readFileSync(pack);
     damaged[damaged.length - 1] ^= 1;

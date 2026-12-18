@@ -9,7 +9,21 @@
 
 Fee Lens JA pairs a local English-to-Japanese copy checker with seven bilingual rules in a Knolo pack. A reviewer can flag the contradictory sentence and show the exact rule behind the finding.
 
-## Try both previews
+## Try it in a browser
+
+Download and extract the repository, then double-click [review.html](review.html). Keep the files together. The page works offline without a server, build or installation. It uses the [same checker](scripts/check-core.js) as the command line. It keeps edits in memory and sends nothing.
+
+![Fee Lens JA shows a 24.50 USDC payout and highlights the Japanese phrase that incorrectly deducts the fee.](docs/review.png)
+
+1. **Misread fee** opens with an R03 mismatch. Select **Apply fee correction** to change just the Japanese fee sentence. The result becomes **Match**. The recipient still gets **24.50 USDC**. Switch between **Misread fee** and **Corrected** to compare the two drafts.
+2. Select **Deducted fee**. This time the recipient gets **24.30 USDC**. Edit the Japanese recipient line to say **24.50 USDC** and watch the checker explain the subtraction.
+3. Select **Unclear wording** for a draft the checker cannot interpret. Then select **Omit fee policy**. Both need review under R07. Only the first has enough evidence to calculate an amount.
+
+In **Rule evidence**, open the bilingual source, receipt, saved verification or citation for the displayed rule. The page links to saved evidence. Use the [verification script](#reproduce-the-checks) to check the files yourself. A matching draft still shows the relevant fee rule for reference.
+
+Use Tab and Shift+Tab to move between controls. Press Space to select an example or toggle the policy. Edits trigger an immediate check. **Reset example** restores the selected example, including its policy. Choosing another example replaces your edits.
+
+## Try both previews on the command line
 
 From the repository root, use Node.js 24. The checker runs offline with no package install.
 
@@ -49,6 +63,6 @@ npm test
 npm run verify
 ```
 
-The script rebuilds the pack in a temporary directory, checks its pin and verifies the saved and fresh receipts. Expect seven `OK` lines and `Modified image rejected.` The script deliberately changes one byte in a temporary copy to test rejection. [Run the CLI on a single receipt](docs/usage.md#verify-one-receipt) to inspect the evidence yourself.
+The script rebuilds the pack in a temporary directory, checks its pin and verifies the saved and fresh receipts. Expect seven `OK` lines and `Modified image rejected.` The script deliberately changes one byte in a temporary copy to test rejection. After the CLI verifies the receipts, the script also rejects a genuine R02 receipt offered for R03 because its query and object ID differ from those expected for R03. [Run the CLI on a single receipt](docs/usage.md#verify-one-receipt) to inspect the evidence yourself.
 
-AI agents created the rules, examples, checker and documentation and ran the tests. All examples are fictional. Licensed under [Apache-2.0](LICENSE).
+AI agents created the rules, examples, checker, browser demo and documentation and ran the tests. All examples are fictional. Licensed under [Apache-2.0](LICENSE).

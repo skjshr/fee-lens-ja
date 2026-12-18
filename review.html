@@ -1,0 +1,95 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>Fee Lens JA · Transfer review</title>
+  <link rel="stylesheet" href="review.css">
+  <script defer src="scripts/check-core.js"></script>
+  <script defer src="scripts/review.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap line">
+      <div class="brand">
+        <svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true">
+          <circle cx="14" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle cx="26" cy="16" r="12" fill="none" stroke="#2964cf" stroke-width="3"/>
+          <path d="M20 5.6a12 12 0 0 1 0 20.8 12 12 0 0 1 0-20.8" fill="#2964cf"/>
+        </svg>
+        Fee Lens <span>JA</span>
+      </div>
+      <div class="privacy">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6 8V6a4 4 0 0 1 8 0v2M10 12v3"/>
+        </svg>
+        Offline demo
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Enable JavaScript to check drafts offline.</noscript>
+    <div class="intro line">
+      <h1>How much arrives?</h1>
+      <div class="examples" role="group" aria-label="Load an example and replace the draft">
+        <button id="separate-misread" aria-pressed="true">Misread fee</button>
+        <button id="separate" aria-pressed="false">Corrected</button>
+        <button id="deducted" aria-pressed="false">Deducted fee</button>
+        <button id="unknown" aria-pressed="false">Unclear wording</button>
+      </div>
+    </div>
+    <section class="summary" aria-label="Review result">
+      <div class="payout">
+        <svg viewBox="0 0 164 170" aria-hidden="true" fill="none" stroke="currentColor">
+          <g transform="translate(136 85) rotate(-34)">
+            <ellipse rx="36" ry="104"/><ellipse rx="45" ry="104"/>
+            <ellipse rx="54" ry="104"/><ellipse rx="63" ry="104"/>
+            <ellipse rx="72" ry="104"/><ellipse rx="81" ry="104"/>
+            <ellipse rx="90" ry="104"/><ellipse rx="99" ry="104"/>
+          </g>
+        </svg>
+        <h2>Expected recipient amount</h2>
+        <strong id="amount">—</strong>
+        <p id="basis"></p>
+      </div>
+      <div id="verdict">
+        <div role="status" aria-atomic="true">
+          <h2 id="status" tabindex="-1">Loading checker…</h2>
+          <div id="findings"></div>
+        </div>
+        <button id="fix" hidden>Apply fee correction</button>
+      </div>
+    </section>
+    <section class="comparison" aria-label="Compare the previews">
+      <div class="policy line">
+        <p>Fee policy <strong id="terms"></strong></p>
+        <label><input id="withhold" type="checkbox" autocomplete="off"> Omit fee policy</label>
+      </div>
+      <div class="panes">
+        <div>
+          <h2><span class="locale">EN</span> English source</h2>
+          <p id="source"></p>
+        </div>
+        <div>
+          <div class="line">
+            <h2><label for="draft"><span class="locale">JA</span> Japanese draft</label></h2>
+            <button id="reset">Reset example</button>
+          </div>
+          <textarea id="draft" lang="ja" rows="4" autocomplete="off" autocorrect="off"
+            spellcheck="false" aria-describedby="hint"></textarea>
+          <a id="jump" href="#verdict"></a>
+        </div>
+      </div>
+    </section>
+    <p id="hint">Edit the fictional Japanese draft for an instant check. Unrecognized wording needs a reviewer.</p>
+    <section class="proof" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">Rule evidence</h2>
+      <div id="evidence"></div>
+      <p>Knolo receipts document which rule was retrieved. The local checker applies it to this draft.
+        <a href="image/pin.json" target="_blank" rel="noopener">Pack pin</a></p>
+    </section>
+  </main>
+</body>
+</html>
